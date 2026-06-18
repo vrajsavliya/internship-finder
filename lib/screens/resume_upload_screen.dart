@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../services/resume_parser_service.dart';
 import '../services/grok_service.dart';
 import '../providers/internship_provider.dart';
+import 'main_screen.dart';
 
 class ResumeUploadScreen extends ConsumerStatefulWidget {
   final VoidCallback? onSuccess;
@@ -245,8 +246,8 @@ class _ResumeUploadScreenState extends ConsumerState<ResumeUploadScreen> {
                     icon: const Icon(Icons.search),
                     label: const Text('View AI Recommendations'),
                     onPressed: () {
-                      // Navigate to discovery tab (index 1)
-                      DefaultTabController.of(context).animateTo(1);
+                      // Navigate to discovery tab (index 1) via Riverpod
+                      ref.read(mainTabIndexProvider.notifier).setTab(1);
                     },
                   ),
                 ),

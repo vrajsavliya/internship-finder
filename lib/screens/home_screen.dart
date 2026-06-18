@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../theme/app_colors.dart';
 import '../providers/application_provider.dart';
 import '../providers/internship_provider.dart';
 import '../models/application_model.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -22,6 +24,16 @@ class HomeScreen extends ConsumerWidget {
       ? 'Your skills match $totalMatches internships this week. Try applying to them to increase your chances.'
       : 'Upload your resume in the Resume tab to get personalized AI insights and internship matches.';
 
+    String displayName = 'Guest';
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null && user.displayName != null && user.displayName!.isNotEmpty) {
+        displayName = user.displayName!;
+      }
+    } catch (_) {
+      // Ignore if Firebase isn't initialized
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dashboard'),
@@ -29,7 +41,9 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.person_outline),
             onPressed: () {
-              // Navigate to profile
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ProfileScreen()),
+              );
             },
           )
         ],
@@ -40,7 +54,7 @@ class HomeScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Good Evening, Guest 👋',
+              'Good Evening, $displayName 👋',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

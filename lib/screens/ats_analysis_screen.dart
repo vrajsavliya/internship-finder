@@ -45,7 +45,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.all(24.0),
             child: Text(
-              'Error analyzing resume:\\n\$err',
+              'Error analyzing resume:\n$err',
               style: const TextStyle(color: Colors.red),
               textAlign: TextAlign.center,
             ),
@@ -97,7 +97,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '\${analysis.overallScore}%',
+            '${analysis.overallScore}%',
             style: Theme.of(context).textTheme.displayMedium?.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.bold,
@@ -151,7 +151,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
       child: Column(
         children: [
           Text(
-            '\$score%',
+            '$score%',
             style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 20),
           ),
           const SizedBox(height: 4),
@@ -183,19 +183,19 @@ class AtsAnalysisScreen extends ConsumerWidget {
                     const Icon(Icons.flash_on, color: Colors.orange, size: 20),
                     const SizedBox(width: 8),
                     Text(
-                      'Apply Immediately? \${analysis.applyImmediately ? "Yes" : "No"}',
+                      'Apply Immediately? ${analysis.applyImmediately ? "Yes" : "No"}',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text('Chances: \${analysis.chancesOfShortlisting}'),
+                Text('Chances: ${analysis.chancesOfShortlisting}'),
                 const Divider(height: 24),
                 const Text('Strengths:', style: TextStyle(fontWeight: FontWeight.w600)),
-                ...analysis.resumeStrengths.map((s) => Text('• \$s', style: const TextStyle(color: AppColors.success))),
+                ...analysis.resumeStrengths.map((s) => Text('• $s', style: const TextStyle(color: AppColors.success))),
                 const SizedBox(height: 8),
                 const Text('Weaknesses:', style: TextStyle(fontWeight: FontWeight.w600)),
-                ...analysis.resumeWeaknesses.map((s) => Text('• \$s', style: const TextStyle(color: Colors.redAccent))),
+                ...analysis.resumeWeaknesses.map((s) => Text('• $s', style: const TextStyle(color: Colors.redAccent))),
               ],
             ),
           ),
@@ -251,18 +251,18 @@ class AtsAnalysisScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Missing: \${s.missingRequirement}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text('Missing: ${s.missingRequirement}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     const SizedBox(height: 8),
-                    Text('Why Important: \${s.whyImportant}', style: const TextStyle(color: AppColors.subtext)),
+                    Text('Why Important: ${s.whyImportant}', style: const TextStyle(color: AppColors.subtext)),
                     const Divider(height: 24),
                     const Text('Suggested Project:', style: TextStyle(fontWeight: FontWeight.w600)),
                     Text(s.projectIdea, style: const TextStyle(color: AppColors.primary)),
                     const SizedBox(height: 8),
                     const Text('Add to Resume:', style: TextStyle(fontWeight: FontWeight.w600)),
-                    Text('"\${s.resumeContent}"', style: const TextStyle(fontStyle: FontStyle.italic)),
+                    Text('"${s.resumeContent}"', style: const TextStyle(fontStyle: FontStyle.italic)),
                     const SizedBox(height: 8),
                     if (s.learningResource.isNotEmpty)
-                      Text('Learn: \${s.learningResource}', style: const TextStyle(color: Colors.blue)),
+                      Text('Learn: ${s.learningResource}', style: const TextStyle(color: Colors.blue)),
                   ],
                 ),
               ),
@@ -305,7 +305,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
                 for (int i = 0; i < analysis.optimizedResume.projectTitles.length; i++) ...[
                   Text(analysis.optimizedResume.projectTitles[i], style: const TextStyle(fontWeight: FontWeight.w600)),
                   if (i < analysis.optimizedResume.projectDescriptions.length)
-                    Text('• \${analysis.optimizedResume.projectDescriptions[i]}', style: const TextStyle(fontSize: 12, color: AppColors.subtext)),
+                    Text('• ${analysis.optimizedResume.projectDescriptions[i]}', style: const TextStyle(fontSize: 12, color: AppColors.subtext)),
                   const SizedBox(height: 8),
                 ],
               ],
@@ -355,7 +355,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
                 children: [
                   const Icon(Icons.arrow_right, size: 16, color: AppColors.subtext),
                   Expanded(child: Text(i.action)),
-                  Text('+\${i.pointsGained} pts', style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.bold)),
+                  Text('+${i.pointsGained} pts', style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.bold)),
                 ],
               ),
             )),
@@ -376,7 +376,7 @@ class AtsAnalysisScreen extends ConsumerWidget {
         children: [
           const Text('Final Recommendation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
           const SizedBox(height: 12),
-          Text('Potential Score after improvements: \${analysis.finalRecommendation.potentialScore}%', 
+          Text('Potential Score after improvements: ${analysis.finalRecommendation.potentialScore}%', 
             style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.success)),
           const SizedBox(height: 12),
           const Text('Best Next Actions:'),

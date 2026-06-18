@@ -94,6 +94,20 @@ final recommendedInternshipsProvider = FutureProvider<List<InternshipModel>>((re
     }
   }
 
+  // Step 4b: Final dedup after enrichment (Groq may have normalized titles)
+  {
+    final Set<String> seen = {};
+    internships = internships.where((i) {
+      final key = '${i.title.toLowerCase().trim()}|${i.company.toLowerCase().trim()}';
+      if (seen.contains(key)) {
+        debugPrint('[Pipeline] Post-enrichment dedup: removing "${i.title}" @ "${i.company}"');
+        return false;
+      }
+      seen.add(key);
+      return true;
+    }).toList();
+  }
+
   debugPrint('[Pipeline] Batch enrichment done. Scoring ${internships.length} internships...');
 
   // Step 5: Score each internship against resume with Groq

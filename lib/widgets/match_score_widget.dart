@@ -18,7 +18,7 @@ class MatchScoreWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        '\$score% Match',
+        '$score% Match',
         style: TextStyle(
           color: color,
           fontWeight: FontWeight.bold,

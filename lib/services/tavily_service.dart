@@ -21,6 +21,7 @@ class TavilyService {
   /// Returns a list of maps containing title, url, and content snippet.
   Future<List<Map<String, String>>> searchRaw(List<String> queries) async {
     final List<Map<String, String>> rawResults = [];
+    final Set<String> seenUrls = {};
 
     for (final query in queries) {
       try {
@@ -38,9 +39,17 @@ class TavilyService {
 
         final List<dynamic> results = response.data['results'] ?? [];
         for (final item in results) {
+          final url = item['url']?.toString() ?? '';
+          // Skip duplicate URLs across queries
+          final normalizedUrl = url.toLowerCase().replaceAll(RegExp(r'[/\\?#]+$'), '');
+          if (normalizedUrl.isNotEmpty && seenUrls.contains(normalizedUrl)) {
+            debugPrint('[Tavily] Skipping duplicate URL: $url');
+            continue;
+          }
+          seenUrls.add(normalizedUrl);
           rawResults.add({
             'title': item['title']?.toString() ?? '',
-            'url': item['url']?.toString() ?? '',
+            'url': url,
             'content': item['content']?.toString() ?? '',
           });
         }
@@ -55,15 +64,29 @@ class TavilyService {
   /// Parse raw Tavily results into InternshipModels using a basic heuristic.
   /// The caller (provider) can optionally enrich these with Groq batch parsing.
   List<InternshipModel> parseRawResults(List<Map<String, String>> rawResults) {
-    return rawResults.map((item) {
+    final Set<String> seenKeys = {};
+    final List<InternshipModel> results = [];
+
+    for (final item in rawResults) {
       final title = item['title'] ?? '';
       final url = item['url'] ?? '';
       final content = item['content'] ?? '';
 
-      return InternshipModel(
+      final cleanedTitle = _cleanTitle(title);
+      final company = _extractCompany(title, content);
+
+      // Secondary dedup: skip if same title+company (case-insensitive)
+      final dedupKey = '${cleanedTitle.toLowerCase().trim()}|${company.toLowerCase().trim()}';
+      if (seenKeys.contains(dedupKey)) {
+        debugPrint('[Parse] Skipping duplicate: $cleanedTitle @ $company');
+        continue;
+      }
+      seenKeys.add(dedupKey);
+
+      results.add(InternshipModel(
         id: url.hashCode.toString(),
-        title: _cleanTitle(title),
-        company: _extractCompany(title, content),
+        title: cleanedTitle,
+        company: company,
         location: _extractLocation(content),
         remote: _isRemote(title, content),
         stipend: _extractStipend(content),
@@ -73,8 +96,10 @@ class TavilyService {
         matchScore: 0,
         reason: '',
         missingSkills: [],
-      );
-    }).toList();
+      ));
+    }
+
+    return results;
   }
 
   // ── Heuristic extraction helpers ────────────────────────────────────────────

@@ -14,11 +14,21 @@ class ApplicationTrackerScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Application Tracker'),
       ),
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: ApplicationStatus.values
-            .map((status) => _buildKanbanColumn(context, ref, status))
-            .toList(),
+      body: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: MediaQuery.of(context).size.width,
+            maxWidth: (ApplicationStatus.values.length * 180).toDouble(),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: ApplicationStatus.values
+                .map((status) => _buildKanbanColumn(context, ref, status))
+                .toList(),
+          ),
+        ),
       ),
     );
   }
