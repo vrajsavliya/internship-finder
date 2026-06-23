@@ -7,13 +7,16 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'theme/app_theme.dart';
 import 'theme/app_colors.dart';
 import 'screens/splash_screen.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
   } catch (e) {
     debugPrint('Firebase initialization error: $e');
   }
